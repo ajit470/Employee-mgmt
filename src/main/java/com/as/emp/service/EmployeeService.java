@@ -11,5 +11,9 @@ public interface EmployeeService
   EmployeeDto getEmployeeById(Long employeeId);
   
   List<EmployeeDto> getAllEmplyee();
+  
+  EmployeeDto updateEmployee(Long employeeId, EmployeeDto updatedEmployee);
+  
+  void deleteEmployee(long employeeId);
 
 }

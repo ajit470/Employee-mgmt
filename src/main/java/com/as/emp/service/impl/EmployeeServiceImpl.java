@@ -43,4 +43,26 @@ public class EmployeeServiceImpl implements EmployeeService
 				.collect(Collectors.toList());
 	}
 
+	@Override
+	public EmployeeDto updateEmployee(Long employeeId, EmployeeDto updatedEmployee)
+	{
+		Employee employee = employeerepository.findById(employeeId).orElseThrow(() -> new ResourceNotfoundException("Employee is not exist with given Id : " + employeeId));
+		employee.setFirstname(updatedEmployee.getFirstname());
+		employee.setLastname(updatedEmployee.getLastname());
+		employee.setEmail(updatedEmployee.getEmail());
+		
+		Employee updatedEmployeeObj = employeerepository.save(employee);
+		return EmployeeMapper.mapToEmployeeDto(updatedEmployeeObj);
+	}
+
+	@Override
+	public void deleteEmployee(long employeeId) 
+	{
+		Employee employee = employeerepository.findById(employeeId).orElseThrow(
+				() -> new ResourceNotfoundException("Employee is not exist with given Id : " + employeeId));
+		employeerepository.deleteById(employeeId);
+		
+		
+	}
+
 }
